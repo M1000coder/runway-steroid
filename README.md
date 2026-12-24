@@ -2,6 +2,11 @@
 
 ![Runway Steroid hero](assets/hero.svg)
 
+**Know your cash-out date before it knows you.**
+
+> Proof: compounding revenue/burn projection, exact cash-out month, hiring-freeze lever and a fundraise deadline derived from runway minus raise time and buffer.
+> **Try it: open `index.html`, enter cash and burn, read your deadline.**
+
 ## Problem
 Founders guess their runway, hire on optimism, and start fundraising three months too late. Spreadsheets hide the one number that matters: **when does cash hit zero, and what changes it?**
 
@@ -28,4 +33,3 @@ node tests/test.js
 - This is an **educational planning tool, not financial advice**. It models smooth monthly averages — real cash flow is lumpy (payroll dates, annual contracts, taxes, churn spikes).
 - Growth percentages compound forever in the model; reality doesn't. Use conservative inputs and re-run monthly.
 - One currency, no tax/VAT, no debt or credit lines, no cohort-level revenue detail.
-
