@@ -29,5 +29,3 @@ node tests/test.js
 - Growth percentages compound forever in the model; reality doesn't. Use conservative inputs and re-run monthly.
 - One currency, no tax/VAT, no debt or credit lines, no cohort-level revenue detail.
 
-## Licence
-MIT — free to use, fork and ship. See [LICENSE](LICENSE).
