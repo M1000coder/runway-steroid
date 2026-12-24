@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Runway Steroid hero">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0b3b5e"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1120" cy="40" r="190" fill="#ffffff" opacity="0.08"/><circle cx="60" cy="600" r="150" fill="#ffffff" opacity="0.07"/>
+<text x="70" y="105" font-family="system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="4" fill="#84cc16">STARTUP STEROID · FREE · MIT</text>
+<text x="66" y="200" font-family="system-ui,sans-serif" font-size="82" font-weight="900" fill="#ffffff">Runway Steroid</text>
+<text x="70" y="330" font-family="system-ui,sans-serif" font-size="27" fill="#ffffff" opacity="0.92">✓ Cash-out month, not vibes</text><text x="70" y="374" font-family="system-ui,sans-serif" font-size="27" fill="#ffffff" opacity="0.92">✓ Freeze vs growth vs burn cut</text><text x="70" y="418" font-family="system-ui,sans-serif" font-size="27" fill="#ffffff" opacity="0.92">✓ Fundraise start-by deadline</text>
+<rect x="70" y="500" width="400" height="52" rx="26" fill="#84cc16"/>
+<text x="98" y="535" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#101828">Open index.html → try it</text>
+<g stroke="#84cc16" stroke-width="7" stroke-linecap="round">
+        <line x1="760" y1="500" x2="1120" y2="180"/><line x1="760" y1="540" x2="1120" y2="540" stroke="#ffffff" opacity=".5"/></g>
+        <circle cx="1120" cy="180" r="16" fill="#84cc16"/>
+        <g fill="#ffffff" opacity=".85"><rect x="790" y="470" width="70" height="10" rx="5"/><rect x="900" y="470" width="70" height="10" rx="5"/><rect x="1010" y="470" width="70" height="10" rx="5"/></g>
+        <text x="1040" y="140" font-family="system-ui,sans-serif" font-size="30" font-weight="800" fill="#ffffff">+months</text>
+</svg>

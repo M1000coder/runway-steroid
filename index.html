@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runway Steroid — free, local-first startup tool</title>
+<meta name="description" content="How many months until the money runs out — and which lever buys you more? Model burn, revenue growth, a hiring freeze and your fundraise deadline in one honest chart.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f0f7e6;color:#101828;line-height:1.5}
+a{color:#0b3b5e} :focus-visible{outline:3px solid #84cc16;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px}
+.hero{background:linear-gradient(135deg,#0b3b5e,#0e7490);color:#fff;border-radius:24px;padding:34px 30px;box-shadow:0 18px 40px rgba(16,24,40,.18)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;opacity:.9}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.02;margin:.25em 0}
+.hero p{max-width:720px;font-size:1.08rem;opacity:.96}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;margin-top:18px;align-items:start}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(16,24,40,.06)}
+.card h2{margin-top:0;font-size:1.25rem}.card h3{margin-bottom:.4em}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 5px}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid #cfd4dc;border-radius:10px;font:inherit;background:#fff;color:#101828}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+.hint{font-size:.83rem;color:#475467;margin-top:4px}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:16px}.check input{width:auto;transform:scale(1.25)}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+button,.filebtn{background:#0b3b5e;color:#fff;border:0;padding:10px 16px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}
+button.secondary,.filebtn{background:#eef2f6;color:#101828;border:1.5px solid #cfd4dc}
+button:hover,.filebtn:hover{filter:brightness(1.08)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#f0f7e6;border:1px solid #e4e7ec;border-radius:14px;padding:14px}
+.kpi .v{font-size:1.55rem;font-weight:900;color:#0b3b5e;line-height:1.15;word-break:break-word}
+.kpi .l{font-size:.82rem;font-weight:700;color:#475467;text-transform:uppercase;letter-spacing:.05em}
+canvas{width:100%;height:auto;background:#fbfcfe;border:1px solid #e4e7ec;border-radius:14px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid #eaecf0;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{background:#f8f9fb}
+.error{background:#fef3f2;border:1.5px solid #fda29b;color:#7a271a;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+.empty{background:#fffaeb;border:1.5px dashed #fdb022;color:#7a4a00;border-radius:12px;padding:14px;font-weight:600}
+.verdict{font-size:1.15rem;font-weight:800;background:#f0f7e6;border-left:6px solid #84cc16;padding:14px;border-radius:10px}
+footer{color:#475467;font-size:.9rem;padding:24px 4px 36px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.hero{padding:26px 20px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tool</a>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Startup Steroid · Free · MIT · Local-first</div>
+  <h1>🛫 Runway Steroid</h1>
+  <p>How many months until the money runs out — and which lever buys you more? Model burn, revenue growth, a hiring freeze and your fundraise deadline in one honest chart.</p>
+  <div class="pills"><span class="pill">No sign-up</span><span class="pill">No paid API</span><span class="pill">Your data stays in this browser</span><span class="pill">Works offline from one file</span></div>
+</header>
+<main id="main" class="grid">
+
+<section class="card" aria-labelledby="inputs-h">
+  <h2 id="inputs-h">Your numbers</h2>
+  <label for="cash">Cash in bank ($)</label><input id="cash" data-key="cash" type="number" min="0" step="1000">
+  <label for="monthlyBurn">Monthly burn — total spend ($/mo)</label><input id="monthlyBurn" data-key="monthlyBurn" type="number" min="0" step="500">
+  <label for="revenue">Monthly revenue ($/mo)</label><input id="revenue" data-key="revenue" type="number" min="0" step="500">
+  <label for="revenueGrowthPct">Revenue growth (%/mo)</label><input id="revenueGrowthPct" data-key="revenueGrowthPct" type="number" step="0.5">
+  <label for="burnGrowthPct">Burn growth — hiring &amp; costs (%/mo)</label><input id="burnGrowthPct" data-key="burnGrowthPct" type="number" step="0.5">
+  <label class="check"><input id="hiringFreeze" data-key="hiringFreeze" type="checkbox"> Hiring freeze</label>
+  <label for="freezeSavingsPct">Freeze saving on burn (%)</label><input id="freezeSavingsPct" data-key="freezeSavingsPct" type="number" min="0" max="90" step="1">
+  <label for="months">Projection length (months, 1–60)</label><input id="months" data-key="months" type="number" min="1" max="60" step="1">
+  <label for="raiseMonths">Fundraise duration (months)</label><input id="raiseMonths" data-key="raiseMonths" type="number" min="0" step="1">
+  <label for="bufferMonths">Safety buffer (months)</label><input id="bufferMonths" data-key="bufferMonths" type="number" min="0" step="1">
+  
+<div class="btns">
+  <button type="button" id="btn-sample">Load sample data</button>
+  <button type="button" class="secondary" id="btn-export">Export JSON</button>
+  <label class="filebtn" for="file-import">Import JSON</label>
+  <input id="file-import" type="file" accept="application/json,.json" hidden>
+  <button type="button" class="secondary" id="btn-reset">Reset</button>
+</div>
+<p class="hint">Everything auto-saves to this browser (localStorage). Export before switching devices.</p>
+
+</section>
+<section aria-labelledby="results-h">
+  <div class="card">
+    <h2 id="results-h">Runway verdict</h2>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="empty" class="empty" hidden>No projection yet — enter cash, burn and revenue on the left, or load the sample data.</div>
+    <div id="results" aria-live="polite">
+      <div class="kpis" id="kpis"></div>
+      <p class="verdict" id="verdict"></p>
+      <h3>Cash balance over time</h3>
+      <canvas id="chart" width="860" height="340" role="img" aria-label="Line chart of projected cash balance by month"></canvas>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Scenario shoot-out</h2>
+    <p class="hint">Same starting point, five levers. Watch which one actually buys you time.</p>
+    <div class="tablewrap"><table id="scenarios"><thead><tr><th>Scenario</th><th>Runway</th><th>Cash-out month</th><th>Ending cash</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Month by month</h2>
+    <div class="tablewrap"><table id="months-table"><thead><tr><th>Month</th><th>Revenue</th><th>Burn</th><th>Net burn</th><th>Cash left</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+</main>
+<footer>Educational planning tool, not financial advice. Projections are only as good as your assumptions — stress-test them before betting the company.<br>Free and open source under the MIT licence. No account, no tracking, no data leaves your device unless you export it yourself.</footer>
+</div>
+<script>
+"use strict";
+//PURE_START
+
+const Pure = (() => {
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, Number(v) || 0));
+  const round2 = v => Math.round((Number(v) || 0) * 100) / 100;
+  function validateRunway(s){
+    const e = [];
+    if(!(s.cash >= 0)) e.push("Cash in bank must be 0 or more.");
+    if(!(s.monthlyBurn > 0)) e.push("Monthly burn (total spend) must be above 0.");
+    if(!(s.revenue >= 0)) e.push("Monthly revenue must be 0 or more.");
+    if(!(s.months >= 1 && s.months <= 60)) e.push("Projection length must be between 1 and 60 months.");
+    if(Math.abs(s.revenueGrowth) > 1) e.push("Revenue growth looks unrealistic: keep it within -100% to +100% per month.");
+    if(Math.abs(s.burnGrowth) > 1) e.push("Burn growth looks unrealistic: keep it within -100% to +100% per month.");
+    return e;
+  }
+  function projectRunway(s){
+    const months = Math.round(clamp(s.months, 1, 60));
+    const rows = []; let cash = s.cash, runwayMonths = null, cashOutMonth = null;
+    for(let i = 1; i <= months; i++){
+      const revenue = s.revenue * Math.pow(1 + (s.revenueGrowth || 0), i - 1);
+      let burn = s.monthlyBurn * Math.pow(1 + (s.burnGrowth || 0), i - 1);
+      if(s.hiringFreeze) burn *= (1 - clamp(s.freezeSavings || 0, 0, 0.9));
+      const netBurn = burn - revenue, prev = cash;
+      cash -= netBurn;
+      if(runwayMonths === null && cash < 0 && netBurn > 0){
+        runwayMonths = round2((i - 1) + prev / netBurn); cashOutMonth = i;
+      }
+      rows.push({month:i, revenue:round2(revenue), burn:round2(burn), netBurn:round2(netBurn), cash:round2(cash)});
+    }
+    const last = rows[rows.length - 1];
+    return {rows, runwayMonths: runwayMonths === null ? months : runwayMonths,
+      runwayCapped: runwayMonths === null, cashOutMonth,
+      profitable: !!last && last.netBurn <= 0, endingCash: last ? last.cash : s.cash,
+      netBurnNow: rows.length ? rows[0].netBurn : 0};
+  }
+  function fundraiseDeadline(runwayMonths, raiseMonths, bufferMonths){
+    const need = (raiseMonths || 0) + (bufferMonths || 0);
+    const startBy = Math.max(0, round2(runwayMonths - need));
+    return {startByMonth: startBy, monthsLeft: startBy, urgent: runwayMonths <= need,
+      message: runwayMonths <= need ? "Start now: your runway is shorter than the raise plus buffer."
+        : "Start fundraising no later than month " + startBy + " from now."};
+  }
+  function compareScenarios(base){
+    const defs = [
+      {name:"Base case", patch:{}},
+      {name:"Hiring freeze", patch:{hiringFreeze:true, freezeSavings: base.freezeSavings || 0.15}},
+      {name:"Revenue growth +5 pts", patch:{revenueGrowth:(base.revenueGrowth || 0) + 0.05}},
+      {name:"Burn cut 20%", patch:{monthlyBurn: base.monthlyBurn * 0.8}},
+      {name:"Freeze + burn cut", patch:{hiringFreeze:true, freezeSavings: base.freezeSavings || 0.15, monthlyBurn: base.monthlyBurn * 0.9}}
+    ];
+    return defs.map(d => { const p = projectRunway(Object.assign({}, base, d.patch));
+      return {name:d.name, runwayMonths:p.runwayMonths, runwayCapped:p.runwayCapped,
+        cashOutMonth:p.cashOutMonth, endingCash:p.endingCash, profitable:p.profitable}; });
+  }
+  function healthScore(p){ return p.profitable ? 95 : Math.round(clamp(p.runwayMonths / 24 * 100, 0, 100)); }
+  function monthLabel(offset){ // offset months from a fixed reference, pure + testable
+    const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const m = ((Math.floor(offset) % 12) + 12) % 12;
+    return names[m] + " (+" + Math.floor(offset) + " mo)";
+  }
+  return {clamp, round2, validateRunway, projectRunway, fundraiseDeadline, compareScenarios, healthScore, monthLabel};
+})();
+
+//PURE_END
+const STORAGE_KEY = "runway-steroid-v1";
+const SAMPLE = {"cash": 480000, "monthlyBurn": 65000, "revenue": 18000, "revenueGrowthPct": 6, "burnGrowthPct": 2, "hiringFreeze": false, "freezeSavingsPct": 15, "months": 24, "raiseMonths": 4, "bufferMonths": 2};
+
+const $=id=>document.getElementById(id);
+function collect(){const s={};document.querySelectorAll('[data-key]').forEach(el=>{s[el.dataset.key]=el.type==='checkbox'?el.checked:(el.type==='number'?parseFloat(el.value):el.value);});return s;}
+function apply(s){document.querySelectorAll('[data-key]').forEach(el=>{if(s&&s[el.dataset.key]!==undefined){if(el.type==='checkbox')el.checked=!!s[el.dataset.key];else el.value=s[el.dataset.key];}});}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collect()));}catch(e){}}
+function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){apply(JSON.parse(raw));return true;}}catch(e){showError('Saved data could not be read. Sample data loaded instead.');}return false;}
+function showError(msg){const b=$('error');if(msg){b.textContent=msg;b.hidden=false;}else{b.hidden=true;b.textContent='';}}
+function exportJSON(){const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=STORAGE_KEY+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+function importJSON(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('bad shape');apply(data);save();render();showError('');}catch(e){showError('Import failed: that file is not a valid export from this app. Your current data is unchanged.');}};r.readAsText(file);}
+function wire(){document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',()=>{save();render();}));
+ $('btn-sample').addEventListener('click',()=>{apply(SAMPLE);save();render();showError('');});
+ $('btn-reset').addEventListener('click',()=>{try{localStorage.removeItem(STORAGE_KEY);}catch(e){}apply(SAMPLE);render();showError('');});
+ $('btn-export').addEventListener('click',exportJSON);
+ $('file-import').addEventListener('change',e=>importJSON(e.target.files[0]));}
+const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+const money=v=>Number.isFinite(v)?(v<0?'-$':'$')+fmt(Math.abs(v)):'—';
+function drawLine(canvas,series,labels){const c=canvas,ctx=c.getContext('2d');const W=c.width,H=c.height,pad=46;ctx.clearRect(0,0,W,H);
+ const all=series.flatMap(s=>s.data);if(!all.length)return;let min=Math.min(0,...all),max=Math.max(...all);if(min===max){max=min+1;}
+ const X=i=>pad+(W-pad*1.4)*(series[0].data.length===1?0:i/(series[0].data.length-1));
+ const Y=v=>H-pad-(H-pad*1.7)*((v-min)/(max-min));
+ ctx.strokeStyle='#d0d5dd';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-pad/2,Y(0));ctx.stroke();
+ ctx.fillStyle='#475467';ctx.font='13px system-ui';ctx.fillText(fmt(max),6,Y(max)+4);ctx.fillText(fmt(min),6,Y(min)+4);
+ series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();s.data.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
+  ctx.fillStyle=s.color;s.data.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),3.5,0,7);ctx.fill();});});
+ ctx.fillStyle='#101828';ctx.font='bold 13px system-ui';let lx=pad;series.forEach(s=>{ctx.fillStyle=s.color;ctx.fillRect(lx,10,16,5);ctx.fillStyle='#101828';ctx.fillText(s.name,lx+21,16);lx+=24+ctx.measureText(s.name).width+22;});
+ if(labels&&labels.length){ctx.fillStyle='#475467';ctx.font='12px system-ui';ctx.fillText(labels[0],pad,H-14);const last=labels[labels.length-1];ctx.fillText(last,W-pad/2-ctx.measureText(last).width,H-14);}}
+
+
+function toModel(s){return {cash:s.cash, monthlyBurn:s.monthlyBurn, revenue:s.revenue,
+  revenueGrowth:(s.revenueGrowthPct||0)/100, burnGrowth:(s.burnGrowthPct||0)/100,
+  hiringFreeze:!!s.hiringFreeze, freezeSavings:(s.freezeSavingsPct||0)/100, months:s.months};}
+function render(){
+  const s=collect(), m=toModel(s), errors=Pure.validateRunway(m);
+  const empty = !(s.cash>0) && !(s.monthlyBurn>0);
+  $('empty').hidden=!empty; $('results').hidden=empty;
+  if(empty){showError('');return;}
+  if(errors.length){showError(errors.join(' '));$('results').hidden=true;return;}
+  showError('');
+  const p=Pure.projectRunway(m);
+  const dl=Pure.fundraiseDeadline(p.runwayMonths, s.raiseMonths||0, s.bufferMonths||0);
+  const runwayTxt=p.profitable?'Profitable':fmt(p.runwayMonths,1)+(p.runwayCapped?'+':'')+' mo';
+  $('kpis').innerHTML=[
+    ['Runway',runwayTxt],['Net burn now',money(p.netBurnNow)+'/mo'],
+    ['Cash-out',p.cashOutMonth?('Month '+p.cashOutMonth):'Beyond projection'],
+    ['Start fundraising',dl.urgent?'NOW':'By month '+fmt(dl.startByMonth,1)],
+    ['Health score',Pure.healthScore(p)+' / 100']
+  ].map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join('');
+  $('verdict').textContent=(p.profitable
+    ? 'Revenue covers burn inside this projection. Keep the buffer anyway — growth assumptions are where plans go to die.'
+    : 'At this pace cash runs out around month '+(p.cashOutMonth||'—')+'. ')+dl.message;
+  drawLine($('chart'),[
+    {name:'Cash',color:'#0b3b5e',data:[m.cash,...p.rows.map(r=>r.cash)]},
+    {name:'Revenue/mo',color:'#84cc16',data:[m.revenue,...p.rows.map(r=>r.revenue)]},
+    {name:'Burn/mo',color:'#f97316',data:[m.monthlyBurn,...p.rows.map(r=>r.burn)]}
+  ],['Now','Month '+p.rows.length]);
+  document.querySelector('#scenarios tbody').innerHTML=Pure.compareScenarios(m).map(r=>
+    '<tr><td>'+r.name+'</td><td>'+(r.profitable?'Profitable':fmt(r.runwayMonths,1)+(r.runwayCapped?'+':'')+' mo')+
+    '</td><td>'+(r.cashOutMonth||'—')+'</td><td>'+money(r.endingCash)+'</td></tr>').join('');
+  document.querySelector('#months-table tbody').innerHTML=p.rows.map(r=>
+    '<tr><td>'+r.month+'</td><td>'+money(r.revenue)+'</td><td>'+money(r.burn)+'</td><td>'+money(r.netBurn)+'</td><td>'+money(r.cash)+'</td></tr>').join('');
+}
+
+wire();
+if(!load()) apply(SAMPLE);
+render();
+</script>
+</body>
+</html>
